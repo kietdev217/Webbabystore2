@@ -1,0 +1,351 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<link rel="stylesheet" href="style/style.css">
+<head>
+  <title>Bootstrap Example</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <style>
+    /* Remove the navbar's default rounded borders and increase the bottom margin */ 
+    .navbar {
+      margin-bottom: 50px;
+      border-radius: 0;
+    }
+    
+    /* Remove the jumbotron's default bottom margin */ 
+     .jumbotron {
+      margin-bottom: 0;
+    }
+   
+    /* Add a gray background color and some padding to the footer */
+    footer {
+      background-color: #f2f2f2;
+      padding: 25px;
+    }
+	
+  </style>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<!-- TemplateBeginEditable name="doctitle" -->
+<title>Untitled Document</title>
+<!-- TemplateEndEditable -->
+<!-- TemplateBeginEditable name="head" -->
+<!-- TemplateEndEditable -->
+</head>
+
+<body>
+
+<div class="jumbotron baby-header">
+  <div class="container text-center">
+    <h1>BABY STORE</h1>
+    <p>Quần áo, phụ kiện cho trẻ em.</p>
+  </div>
+</div>
+</div>
+
+<nav class="navbar navbar-inverse">
+ <nav class="navbar navbar-inverse">
+  <div class="container-fluid">
+
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>                        
+      </button>
+
+      <img src="../IMAGE/Logo.png" alt="Baby Store Logo" class="logo-img">
+    </div>
+
+    <div class="collapse navbar-collapse" id="myNavbar">
+
+      <ul class="nav navbar-nav">
+        <li class="active">
+          <a href="../index.html">Trang chủ</a>
+        </li>
+
+        <li>
+          <a href="../product.html">Sản Phẩm</a>
+        </li>
+
+        <li>
+          <a href="../Sale.html">Giảm giá</a>
+        </li>
+
+        <li>
+          <a href="#">Danh Mục</a>
+        </li>
+
+        <li>
+          <a href="#">Liên Hệ</a>
+        </li>
+      </ul>
+      
+<ul class="nav navbar-nav navbar-right">
+
+    <li>
+        <a href="../giohang.html">
+            <span class="glyphicon glyphicon-shopping-cart"></span>
+            Giỏ hàng <span class="badge" id="cart-count">0</span>
+        </a>
+    </li>
+
+  <li class="dropdown account-box">
+    <a href="#" id="account-name" class="dropdown-toggle" data-toggle="dropdown">
+        <span class="glyphicon glyphicon-user"></span>
+        Tài Khoản <span class="caret"></span>
+    </a>
+
+    <ul class="dropdown-menu account-menu" id="account-menu">
+        <li><a href="../Login.sign/login.html">Đăng nhập</a></li>
+        <li><a href="../Login.sign/register.html">Đăng ký</a></li>
+    </ul>
+</li>
+
+</ul>
+
+    <li class="dropdown">
+        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+            <span class="glyphicon glyphicon-user"></span> Tài Khoản
+            <span class="caret"></span>
+        </a>
+
+        <ul class="dropdown-menu">
+            <li>
+                <a href="../Login.sign/login.html">
+                    <span class="glyphicon glyphicon-log-in"></span> Đăng nhập
+                </a>
+            </li>
+
+            <li>
+                <a href="../Login.sign/register.html">
+                    <span class="glyphicon glyphicon-user"></span> Đăng ký
+                </a>
+            </li>
+        </ul>
+    </li>
+
+</ul>
+
+    </div>
+
+  </div>
+</nav>
+</nav>
+<!-- TemplateBeginEditable name="EditRegion1" -->
+<div class="container">
+  <div class="row">
+    <div class="col-sm-4">
+      <div class="panel panel-primary">
+        <div class="panel-heading">BLACK FRIDAY DEAL</div>
+        <div class="panel-body"><img src="https://placehold.it/150x80?text=IMAGE" class="img-responsive" style="width:100%" alt="Image" /></div>
+        <div class="panel-footer">Buy 50 mobiles and get a gift card</div>
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="panel panel-danger">
+        <div class="panel-heading">BLACK FRIDAY DEAL</div>
+        <div class="panel-body"><img src="https://placehold.it/150x80?text=IMAGE" class="img-responsive" style="width:100%" alt="Image" /></div>
+        <div class="panel-footer">Buy 50 mobiles and get a gift card</div>
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="panel panel-success">
+        <div class="panel-heading">BLACK FRIDAY DEAL</div>
+        <div class="panel-body"><img src="https://placehold.it/150x80?text=IMAGE" class="img-responsive" style="width:100%" alt="Image" /></div>
+        <div class="panel-footer">Buy 50 mobiles and get a gift card</div>
+      </div>
+    </div>
+  </div>
+</div>
+<br />
+<div class="container">
+  <div class="row">
+    <div class="col-sm-4">
+      <div class="panel panel-primary">
+        <div class="panel-heading">BLACK FRIDAY DEAL</div>
+        <div class="panel-body"><img src="https://placehold.it/150x80?text=IMAGE" class="img-responsive" style="width:100%" alt="Image" /></div>
+        <div class="panel-footer">Buy 50 mobiles and get a gift card</div>
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="panel panel-primary">
+        <div class="panel-heading">BLACK FRIDAY DEAL</div>
+        <div class="panel-body"><img src="https://placehold.it/150x80?text=IMAGE" class="img-responsive" style="width:100%" alt="Image" /></div>
+        <div class="panel-footer">Buy 50 mobiles and get a gift card</div>
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="panel panel-primary">
+        <div class="panel-heading">BLACK FRIDAY DEAL</div>
+        <div class="panel-body"><img src="https://placehold.it/150x80?text=IMAGE" class="img-responsive" style="width:100%" alt="Image" /></div>
+        <div class="panel-footer">Buy 50 mobiles and get a gift card</div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- TemplateEndEditable --><br><br>
+
+<footer class="container-fluid text-center">
+  <p>BABY STORE Copyright</p>  
+  <form class="form-inline">Tìm Kiếm:
+    <input type="email" class="form-control" size="50" placeholder="Tìm Kiếm Danh Mục Hàng">
+    <button type="button" class="btn btn-danger">Tìm Kiếm</button>
+  </form>
+</footer>
+<script>
+    function updateAccountMenu() {
+        var isLogin = localStorage.getItem("isLogin");
+        var loginUser = localStorage.getItem("loginUser");
+        var loginEmail = localStorage.getItem("loginEmail");
+
+        var accountName = document.getElementById("account-name");
+        var accountMenu = document.getElementById("account-menu");
+
+        if (!accountName || !accountMenu) {
+            return;
+        }
+
+        if (isLogin === "true") {
+            if (!loginUser || loginUser === "undefined") {
+                loginUser = loginEmail || "Tài khoản";
+            }
+
+            accountName.innerHTML =
+                '<span class="glyphicon glyphicon-user"></span> ' +
+                loginUser +
+                ' <span class="caret"></span>';
+
+            accountMenu.innerHTML =
+                '<li><a href="#" onclick="showMyInfo()">Thông tin tài khoản</a></li>' +
+                '<li><a href="#" onclick="showOrders()">Đơn mua</a></li>' +
+                '<li><a href="#" onclick="logout()">Đăng xuất</a></li>';
+        } else {
+            accountName.innerHTML =
+                '<span class="glyphicon glyphicon-user"></span> Tài Khoản <span class="caret"></span>';
+
+            accountMenu.innerHTML =
+                '<li><a href="../Login.sign/login.html">Đăng nhập</a></li>' +
+                '<li><a href="../Login.sign/register.html">Đăng ký</a></li>';
+        }
+    }
+
+    function showMyInfo() {
+        var loginUser = localStorage.getItem("loginUser") || "Chưa có tên";
+        var loginEmail = localStorage.getItem("loginEmail") || "Chưa có email";
+
+        alert(
+            "THÔNG TIN TÀI KHOẢN\n\n" +
+            "Tên tài khoản: " + loginUser + "\n" +
+            "Email: " + loginEmail
+        );
+    }
+
+    function showOrders() {
+        alert("Đơn mua của bạn hiện chưa có đơn hàng nào.");
+    }
+
+    function logout() {
+        localStorage.removeItem("isLogin");
+        localStorage.removeItem("loginUser");
+        localStorage.removeItem("loginEmail");
+        localStorage.removeItem("cart");
+
+        alert("Bạn đã đăng xuất!");
+        window.location.href = "../Home.html";
+    }
+
+    updateAccountMenu();
+</script>
+
+<script>
+    function getCart() {
+        var cart = localStorage.getItem("cart");
+
+        if (cart) {
+            return JSON.parse(cart);
+        }
+
+        return [];
+    }
+
+    function saveCart(cart) {
+        localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    function addToCart(name, price, image) {
+        var cart = getCart();
+
+        var found = false;
+
+        for (var i = 0; i < cart.length; i++) {
+            if (cart[i].name === name) {
+                cart[i].quantity = cart[i].quantity + 1;
+                found = true;
+                break;
+            }
+        }
+
+        if (found === false) {
+            cart.push({
+                name: name,
+                price: price,
+                image: image,
+                quantity: 1
+            });
+        }
+
+        saveCart(cart);
+        updateCartCount();
+
+        alert("Đã thêm vào giỏ hàng!");
+    }
+
+    function buyNow(name, price, image) {
+        var cart = [];
+
+        cart.push({
+            name: name,
+            price: price,
+            image: image,
+            quantity: 1
+        });
+
+        saveCart(cart);
+
+        window.location.href = "checkout.html";
+    }
+
+    function goToCheckout() {
+        var cart = getCart();
+
+        if (cart.length === 0) {
+            alert("Giỏ hàng đang trống!");
+            return;
+        }
+
+        window.location.href = "checkout.html";
+    }
+
+    function updateCartCount() {
+        var cart = getCart();
+        var totalQuantity = 0;
+
+        for (var i = 0; i < cart.length; i++) {
+            totalQuantity = totalQuantity + cart[i].quantity;
+        }
+
+        var cartCount = document.getElementById("cart-count");
+
+        if (cartCount) {
+            cartCount.innerHTML = totalQuantity;
+        }
+    }
+
+    updateCartCount();
+</script>
+</body>
+</html>

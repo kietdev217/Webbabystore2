@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ hàng - BABY STORE</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff7fb;
+            color: #333;
+        }
+
+        .cart-header {
+            background: #ffe3ee;
+            text-align: center;
+            padding: 45px 15px;
+        }
+
+        .cart-header h1 {
+            margin: 0;
+            font-size: 48px;
+            letter-spacing: 6px;
+            color: #333;
+        }
+
+        .cart-header p {
+            margin-top: 12px;
+            font-size: 18px;
+        }
+
+        .navbar {
+            background: #222;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            padding: 0 35px;
+            justify-content: space-between;
+        }
+
+        .nav-left,
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .navbar a {
+            color: #ddd;
+            text-decoration: none;
+            padding: 18px 16px;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .navbar a:hover,
+        .navbar .active {
+            background: #000;
+            color: white;
+        }
+
+        .cart-count {
+            background: #777;
+            color: white;
+            padding: 2px 7px;
+            border-radius: 50%;
+            font-size: 12px;
+            margin-left: 4px;
+        }
+
+        .cart-container {
+            width: 90%;
+            margin: 45px auto;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .cart-title {
+            text-align: center;
+            color: #a00000;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: #ffe3ee;
+            color: #333;
+            padding: 14px;
+            border: 1px solid #eee;
+            text-align: center;
+        }
+
+        td {
+            padding: 14px;
+            border: 1px solid #eee;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .cart-img {
+            width: 85px;
+            height: 85px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background: white;
+        }
+
+        .product-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .price {
+            color: #a00000;
+            font-weight: bold;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #ccc;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .qty-btn:hover {
+            background: #a00000;
+            color: white;
+        }
+
+        .qty-number {
+            display: inline-block;
+            width: 40px;
+            font-weight: bold;
+        }
+
+        .check-buy {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .btn-delete,
+        .btn-clear,
+        .btn-checkout,
+        .btn-back {
+            display: inline-block;
+            text-decoration: none;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-right: 6px;
+        }
+
+        .btn-back {
+            background: #337ab7;
+            color: white;
+        }
+
+        .btn-delete,
+        .btn-clear {
+            background: #d9534f;
+            color: white;
+        }
+
+        .btn-delete:hover,
+        .btn-clear:hover {
+            background: #b52b27;
+        }
+
+        .btn-checkout {
+            background: #a00000;
+            color: white;
+        }
+
+        .btn-checkout:hover {
+            background: #c40000;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 45px;
+            font-size: 20px;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            background: #fffafa;
+        }
+
+        .summary {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .total-money {
+            font-size: 25px;
+            font-weight: bold;
+            color: #a00000;
+            margin-bottom: 12px;
+            text-align: right;
+        }
+
+        .footer {
+            background: #222;
+            color: #ccc;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        @media screen and (max-width: 768px) {
+            .navbar {
+                height: auto;
+                padding: 10px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-left,
+            .nav-right {
+                flex-wrap: wrap;
+            }
+
+            .cart-header h1 {
+                font-size: 36px;
+            }
+
+            .cart-container {
+                width: 96%;
+                padding: 12px;
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 850px;
+            }
+
+            .summary {
+                align-items: stretch;
+            }
+
+            .summary-left,
+            .summary-right {
+                width: 100%;
+            }
+
+            .summary-right {
+                text-align: left;
+            }
+
+            .total-money {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cart-header">
+        <h1>BABY STORE</h1>
+        <p>Quản lí giỏ hàng của bạn</p>
+    </div>
+
+    <div class="navbar">
+        <div class="nav-left">
+            <a href="index.html">Trang chủ</a>
+            <a href="product.html">Sản phẩm</a>
+            <a href="Sale.html">Giảm giá</a>
+            <a href="#">Danh mục</a>
+            <a href="#">Liên hệ</a>
+        </div>
+
+        <div class="nav-right">
+            <a href="giohang.html" class="active">
+                Giỏ hàng <span class="cart-count" id="cart-count">0</span>
+            </a>
+
+            <a href="Login.sign/login.html" id="account-link">
+                Tài khoản
+            </a>
+        </div>
+    </div>
+
+    <div class="cart-container">
+        <h2 class="cart-title">QUẢN LÍ GIỎ HÀNG</h2>
+
+        <div id="cart-content"></div>
+
+        <div class="summary">
+            <div class="summary-left">
+                <a href="index.html" class="btn-back">Tiếp tục mua hàng</a>
+                <button class="btn-clear" onclick="clearCart()">Xóa toàn bộ</button>
+            </div>
+
+            <div class="summary-right">
+                <div class="total-money">
+                    Tổng tiền đã chọn: <span id="total-money">0đ</span>
+                </div>
+
+                <button class="btn-checkout" onclick="checkout()">
+                    Thanh toán đơn đã chọn
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        BABY STORE - Quần áo, phụ kiện cho trẻ em
+    </div>
+
+    <script>
+        function formatMoney(number) {
+            return number.toLocaleString("vi-VN") + "đ";
+        }
+
+        function isLoggedIn() {
+            return localStorage.getItem("isLogin") === "true";
+        }
+
+        function getCart() {
+            return JSON.parse(localStorage.getItem("cart")) || [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem("cart", JSON.stringify(cart));
+        }
+
+        function updateAccountName() {
+            var accountLink = document.getElementById("account-link");
+            var loginUser = localStorage.getItem("loginUser");
+            var loginEmail = localStorage.getItem("loginEmail");
+
+            if (!accountLink) {
+                return;
+            }
+
+            if (isLoggedIn()) {
+                accountLink.innerHTML = loginUser || loginEmail || "Tài khoản";
+                accountLink.href = "#";
+            } else {
+                accountLink.innerHTML = "Tài khoản";
+                accountLink.href = "Login.sign/login.html";
+            }
+        }
+
+        function updateCartCount() {
+            var cart = getCart();
+            var totalQty = 0;
+
+            for (var i = 0; i < cart.length; i++) {
+                totalQty = totalQty + cart[i].qty;
+            }
+
+            var cartCount = document.getElementById("cart-count");
+
+            if (cartCount) {
+                cartCount.innerHTML = totalQty;
+            }
+        }
+
+        function loadCart() {
+            var cart = getCart();
+            var cartContent = document.getElementById("cart-content");
+            var totalMoney = document.getElementById("total-money");
+
+            if (cart.length === 0) {
+                cartContent.innerHTML = '<div class="empty-cart">Giỏ hàng của bạn đang trống</div>';
+                totalMoney.innerHTML = "0đ";
+                updateCartCount();
+                return;
+            }
+
+            var html = "";
+            var total = 0;
+
+            html += '<table>';
+            html += '<tr>';
+            html += '<th>Chọn</th>';
+            html += '<th>Ảnh</th>';
+            html += '<th>Tên sản phẩm</th>';
+            html += '<th>Giá</th>';
+            html += '<th>Số lượng</th>';
+            html += '<th>Thành tiền</th>';
+            html += '<th>Xóa</th>';
+            html += '</tr>';
+
+            for (var i = 0; i < cart.length; i++) {
+                if (cart[i].checked === undefined) {
+                    cart[i].checked = true;
+                }
+
+                var itemTotal = cart[i].price * cart[i].qty;
+
+                if (cart[i].checked === true) {
+                    total = total + itemTotal;
+                }
+
+                html += '<tr>';
+
+                html += '<td>';
+                html += '<input type="checkbox" class="check-buy" onclick="toggleBuy(\'' + cart[i].id + '\')" ';
+                if (cart[i].checked === true) {
+                    html += 'checked';
+                }
+                html += '>';
+                html += '</td>';
+
+                html += '<td><img src="' + cart[i].img + '" class="cart-img"></td>';
+                html += '<td class="product-name">' + cart[i].name + '</td>';
+                html += '<td class="price">' + formatMoney(cart[i].price) + '</td>';
+
+                html += '<td>';
+                html += '<button class="qty-btn" onclick="changeCartQty(\'' + cart[i].id + '\', -1)">-</button>';
+                html += '<span class="qty-number">' + cart[i].qty + '</span>';
+                html += '<button class="qty-btn" onclick="changeCartQty(\'' + cart[i].id + '\', 1)">+</button>';
+                html += '</td>';
+
+                html += '<td class="price">' + formatMoney(itemTotal) + '</td>';
+
+                html += '<td>';
+                html += '<button class="btn-delete" onclick="removeItem(\'' + cart[i].id + '\')">Xóa</button>';
+                html += '</td>';
+
+                html += '</tr>';
+            }
+
+            html += '</table>';
+
+            saveCart(cart);
+            cartContent.innerHTML = html;
+            totalMoney.innerHTML = formatMoney(total);
+            updateCartCount();
+        }
+
+        function toggleBuy(id) {
+            var cart = getCart();
+
+            for (var i = 0; i < cart.length; i++) {
+                if (cart[i].id === id) {
+                    cart[i].checked = !cart[i].checked;
+                    break;
+                }
+            }
+
+            saveCart(cart);
+            loadCart();
+        }
+
+        function changeCartQty(id, number) {
+            var cart = getCart();
+
+            for (var i = 0; i < cart.length; i++) {
+                if (cart[i].id === id) {
+                    cart[i].qty = cart[i].qty + number;
+
+                    if (cart[i].qty < 1) {
+                        cart[i].qty = 1;
+                    }
+
+                    break;
+                }
+            }
+
+            saveCart(cart);
+            loadCart();
+        }
+
+        function removeItem(id) {
+            var cart = getCart();
+            var newCart = [];
+
+            for (var i = 0; i < cart.length; i++) {
+                if (cart[i].id !== id) {
+                    newCart.push(cart[i]);
+                }
+            }
+
+            saveCart(newCart);
+            loadCart();
+        }
+
+        function clearCart() {
+            var yes = confirm("Bạn có chắc muốn xóa toàn bộ giỏ hàng không?");
+
+            if (yes) {
+                localStorage.removeItem("cart");
+                loadCart();
+            }
+        }
+
+        function checkout() {
+            if (!isLoggedIn()) {
+                alert("Bạn cần đăng nhập trước khi thanh toán!");
+                window.location.href = "Login.sign/login.html";
+                return;
+            }
+
+            var cart = getCart();
+            var hasSelected = false;
+
+            for (var i = 0; i < cart.length; i++) {
+                if (cart[i].checked === true || cart[i].checked === undefined) {
+                    hasSelected = true;
+                    break;
+                }
+            }
+
+            if (hasSelected === false) {
+                alert("Bạn chưa tick chọn sản phẩm nào để thanh toán!");
+                return;
+            }
+
+            window.location.href = "dathang.html";
+        }
+
+        updateAccountName();
+        loadCart();
+    </script>
+
+</body>
+</html>

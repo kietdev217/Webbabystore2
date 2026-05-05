@@ -1,0 +1,730 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><!-- InstanceBegin template="/Templates/index.dwt" codeOutsideHTMLIsLocked="false" -->
+<link rel="stylesheet" href="style/style.css">
+<head>
+  <title>Bootstrap Example</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <style>
+    /* Remove the navbar's default rounded borders and increase the bottom margin */ 
+    .navbar {
+      margin-bottom: 50px;
+      border-radius: 0;
+    }
+    
+    /* Remove the jumbotron's default bottom margin */ 
+     .jumbotron {
+      margin-bottom: 0;
+    }
+   
+    /* Add a gray background color and some padding to the footer */
+    footer {
+      background-color: #f2f2f2;
+      padding: 25px;
+    }
+	
+  </style>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<!-- InstanceBeginEditable name="doctitle" -->
+<title>Untitled Document</title>
+<!-- InstanceEndEditable -->
+<!-- InstanceBeginEditable name="head" -->
+<!-- InstanceEndEditable -->
+</head>
+
+<body>
+
+<div class="jumbotron baby-header">
+  <div class="container text-center">
+    <h1>BABY STORE</h1>
+    <p>Quần áo, phụ kiện cho trẻ em.</p>
+  </div>
+</div>
+</div>
+
+<nav class="navbar navbar-inverse">
+ <nav class="navbar navbar-inverse">
+  <div class="container-fluid">
+
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>                        
+      </button>
+
+      <img src="IMAGE/Logo.png" alt="Baby Store Logo" class="logo-img">
+    </div>
+
+    <div class="collapse navbar-collapse" id="myNavbar">
+
+      <ul class="nav navbar-nav">
+        <li class="active">
+          <a href="index.html">Trang chủ</a>
+        </li>
+
+        <li>
+          <a href="product.html">Sản Phẩm</a>
+        </li>
+
+        <li>
+          <a href="Sale.html">Giảm giá</a>
+        </li>
+
+        <li>
+          <a href="#">Danh Mục</a>
+        </li>
+
+        <li>
+          <a href="#">Liên Hệ</a>
+        </li>
+      </ul>
+
+    <ul class="nav navbar-nav navbar-right">
+
+  <li>
+    <a href="giohang.html">
+        <span class="glyphicon glyphicon-shopping-cart"></span>
+        Giỏ hàng <span class="badge" id="cart-count">0</span>
+    </a>
+</li>
+
+    <li class="dropdown">
+        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+            <span class="glyphicon glyphicon-user"></span> Tài Khoản
+            <span class="caret"></span>
+        </a>
+
+        <ul class="dropdown-menu">
+            <li>
+                <a href="Login.sign/login.html">
+                    <span class="glyphicon glyphicon-log-in"></span> Đăng nhập
+                </a>
+            </li>
+
+            <li>
+                <a href="Login.sign/register.html">
+                    <span class="glyphicon glyphicon-user"></span> Đăng ký
+                </a>
+            </li>
+        </ul>
+    </li>
+
+</ul>
+
+    </div>
+
+  </div>
+</nav>
+</nav>
+<!-- InstanceBeginEditable name="EditRegion1" -->
+<style>
+    /* ===== GRID SẢN PHẨM ===== */
+    .display-flex-custom {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        margin: 20px 0 !important;
+    }
+
+    @media (min-width: 992px) {
+        .col-custom-5 {
+            width: 20% !important;
+            padding: 0 5px !important;
+            float: left !important;
+        }
+    }
+
+    /* TIÊU ĐỀ SECTION */
+    .home-section-title {
+        text-align: center;
+        margin: 24px 0 10px;
+        color: #333;
+        font-size: 22px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    /* THẺ SẢN PHẨM */
+    .product-card {
+        border-radius: 2px !important;
+        margin-bottom: 20px !important;
+        border: 1px solid #ddd !important;
+        background: #fff;
+    }
+    .product-card .panel-heading {
+        height: 44px !important;
+        font-weight: bold !important;
+        font-size: 13px !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* KHUNG ẢNH */
+    .product-img-box {
+        height: 200px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 10px !important;
+        background: #fff;
+    }
+    .product-img-box img { max-height: 190px !important; width: auto !important; }
+
+    /* FOOTER CARD */
+    .panel-footer { background: #fff !important; border-top: 1px solid #eee !important; padding: 12px 10px !important; }
+
+    .price { color: #d0021b; font-weight: bold; font-size: 16px; margin-bottom: 10px; }
+
+    /* BỘ ĐẾM SỐ LƯỢNG */
+    .cart-box { display: flex; justify-content: center; margin-bottom: 10px; }
+    .qty-btn { width: 28px; height: 28px; border: 1px solid #ccc; background: #fff; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .qty-btn:hover { background: #f0f0f0; }
+    .qty-input { width: 38px; height: 28px; text-align: center; border: 1px solid #ccc; border-left: none; border-right: none; font-size: 13px; }
+
+    /* NÚT */
+    .btn-add-cart {
+        width: 100%; background: #fff; color: #d0021b;
+        border: 1.5px solid #d0021b; font-weight: bold;
+        padding: 7px; margin-bottom: 5px; font-size: 12px; cursor: pointer;
+    }
+    .btn-add-cart:hover { background: #fff0f0; }
+    .btn-buy-now {
+        width: 100%; background: #d0021b; color: #fff;
+        border: none; font-weight: bold;
+        padding: 9px; font-size: 12px; cursor: pointer;
+    }
+    .btn-buy-now:hover { background: #a00216; }
+</style>
+
+
+<h2 class="home-section-title">SẢN PHẨM MỚI NHẤT</h2>
+
+<div class="container-fluid" style="padding: 0 15px;">
+    <div class="row display-flex-custom">
+
+        <div class="col-custom-5">
+            <div class="panel panel-primary product-card" data-id="sp1" data-name="Mây Hồng Dịu Dàng" data-price="159000" data-img="IMAGE/ao1.jpg">
+                <div class="panel-heading text-center">Mây Hồng Dịu Dàng</div>
+                <div class="product-img-box"><img src="IMAGE/ao1.jpg" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+                <div class="panel-footer text-center">
+                    <p class="price">159,000đ</p>
+                    <div class="cart-box">
+                        <button type="button" class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="changeQty(this,1)">+</button>
+                    </div>
+                    <button type="button" class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+                    <button type="button" class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-custom-5">
+            <div class="panel panel-danger product-card" data-id="sp2" data-name="Sữa Ngọt Cotton" data-price="179000" data-img="IMAGE/ao2.jpg">
+                <div class="panel-heading text-center">Sữa Ngọt Cotton</div>
+                <div class="product-img-box"><img src="IMAGE/ao2.jpg" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+                <div class="panel-footer text-center">
+                    <p class="price">179,000đ</p>
+                    <div class="cart-box">
+                        <button type="button" class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="changeQty(this,1)">+</button>
+                    </div>
+                    <button type="button" class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+                    <button type="button" class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-custom-5">
+            <div class="panel panel-success product-card" data-id="sp3" data-name="Bé Yêu Pastel" data-price="199000" data-img="IMAGE/ao3.jpg">
+                <div class="panel-heading text-center">Bé Yêu Pastel</div>
+                <div class="product-img-box"><img src="IMAGE/ao3.jpg" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+                <div class="panel-footer text-center">
+                    <p class="price">199,000đ</p>
+                    <div class="cart-box">
+                        <button type="button" class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="changeQty(this,1)">+</button>
+                    </div>
+                    <button type="button" class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+                    <button type="button" class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-custom-5">
+            <div class="panel panel-warning product-card" data-id="sp4" data-name="Gấu Nhỏ Ngủ Ngon" data-price="145000" data-img="IMAGE/ao4.jpg">
+                <div class="panel-heading text-center">Gấu Nhỏ Ngủ Ngon</div>
+                <div class="product-img-box"><img src="IMAGE/ao4.jpg" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+                <div class="panel-footer text-center">
+                    <p class="price">145,000đ</p>
+                    <div class="cart-box">
+                        <button type="button" class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="changeQty(this,1)">+</button>
+                    </div>
+                    <button type="button" class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+                    <button type="button" class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-custom-5">
+            <div class="panel panel-info product-card" data-id="sp5" data-name="Thỏ Trắng Xinh" data-price="165000" data-img="IMAGE/ao5.jpg">
+                <div class="panel-heading text-center">Thỏ Trắng Xinh</div>
+                <div class="product-img-box"><img src="IMAGE/ao5.jpg" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+                <div class="panel-footer text-center">
+                    <p class="price">165,000đ</p>
+                    <div class="cart-box">
+                        <button type="button" class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="changeQty(this,1)">+</button>
+                    </div>
+                    <button type="button" class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+                    <button type="button" class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-custom-5">
+            <div class="panel panel-primary product-card" data-id="sp6" data-name="Nắng Sớm Dịu Êm" data-price="130000" data-img="IMAGE/ao6.jpg">
+                <div class="panel-heading text-center">Nắng Sớm Dịu Êm</div>
+                <div class="product-img-box"><img src="IMAGE/ao6.jpg" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+                <div class="panel-footer text-center">
+                    <p class="price">130,000đ</p>
+                    <div class="cart-box">
+                        <button type="button" class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="changeQty(this,1)">+</button>
+                    </div>
+                    <button type="button" class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+                    <button type="button" class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-custom-5">
+            <div class="panel panel-danger product-card" data-id="sp7" data-name="Mộng Mơ Bé Con" data-price="140000" data-img="IMAGE/ao7.jpg">
+                <div class="panel-heading text-center">Mộng Mơ Bé Con</div>
+                <div class="product-img-box"><img src="IMAGE/ao7.jpg" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+                <div class="panel-footer text-center">
+                    <p class="price">140,000đ</p>
+                    <div class="cart-box">
+                        <button type="button" class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="changeQty(this,1)">+</button>
+                    </div>
+                    <button type="button" class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+                    <button type="button" class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-custom-5">
+            <div class="panel panel-success product-card" data-id="sp8" data-name="Kẹo Bông Nhẹ Nhàng" data-price="150000" data-img="IMAGE/ao8.jpg">
+                <div class="panel-heading text-center">Kẹo Bông Nhẹ Nhàng</div>
+                <div class="product-img-box"><img src="IMAGE/ao8.jpg" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+                <div class="panel-footer text-center">
+                    <p class="price">150,000đ</p>
+                    <div class="cart-box">
+                        <button type="button" class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="changeQty(this,1)">+</button>
+                    </div>
+                    <button type="button" class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+                    <button type="button" class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-custom-5">
+            <div class="panel panel-info product-card" data-id="sp9" data-name="Mây Trắng Bé Yêu" data-price="160000" data-img="IMAGE/ao9.jpg">
+                <div class="panel-heading text-center">Mây Trắng Bé Yêu</div>
+                <div class="product-img-box"><img src="IMAGE/ao9.jpg" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+                <div class="panel-footer text-center">
+                    <p class="price">160,000đ</p>
+                    <div class="cart-box">
+                        <button type="button" class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="changeQty(this,1)">+</button>
+                    </div>
+                    <button type="button" class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+                    <button type="button" class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-custom-5">
+            <div class="panel panel-warning product-card" data-id="sp10" data-name="Nắng Vàng Tuổi Thơ" data-price="170000" data-img="IMAGE/ao10.jpg">
+                <div class="panel-heading text-center">Nắng Vàng Tuổi Thơ</div>
+                <div class="product-img-box"><img src="IMAGE/ao10.jpg" class="img-responsive" onerror="this.src='https://via.placeholder.com/200'"></div>
+                <div class="panel-footer text-center">
+                    <p class="price">170,000đ</p>
+                    <div class="cart-box">
+                        <button type="button" class="qty-btn" onclick="changeQty(this,-1)">−</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="changeQty(this,1)">+</button>
+                    </div>
+                    <button type="button" class="btn-add-cart" onclick="addToCart(this)">THÊM VÀO GIỎ</button>
+                    <button type="button" class="btn-buy-now" onclick="buyNow(this)">MUA NGAY</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function changeQty(btn, delta) {
+        var input = btn.parentNode.querySelector('.qty-input');
+        var v = parseInt(input.value) || 1;
+        if (v + delta >= 1) input.value = v + delta;
+    }
+
+    function addToCart(btn) {
+        var card = btn.closest('.product-card');
+        var qty = parseInt(card.querySelector('.qty-input').value) || 1;
+        var p = {
+            id:       card.getAttribute('data-id'),
+            name:     card.getAttribute('data-name'),
+            price:    parseInt(card.getAttribute('data-price')),
+            img:      card.getAttribute('data-img'),
+            quantity: qty
+        };
+        var cart = JSON.parse(localStorage.getItem('cart')) || [];
+        var found = false;
+        for (var i = 0; i < cart.length; i++) {
+            if (cart[i].id === p.id) { cart[i].quantity += p.quantity; found = true; break; }
+        }
+        if (!found) cart.push(p);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartCount();
+        alert('Đã thêm "' + p.name + '" vào giỏ hàng!');
+    }
+
+    function buyNow(btn) {
+        addToCart(btn);
+        window.location.href = 'giohang.html';
+    }
+
+    function updateCartCount() {
+        var cart = JSON.parse(localStorage.getItem('cart')) || [];
+        var total = 0;
+        for (var i = 0; i < cart.length; i++) total += (parseInt(cart[i].quantity) || parseInt(cart[i].qty) || 0);
+        var el = document.getElementById('cart-count');
+        if (el) el.innerHTML = total;
+    }
+
+    updateCartCount();
+</script>
+<!-- InstanceEndEditable --><br><br>
+
+<footer class="container-fluid text-center">
+  <p>BABY STORE Copyright</p>  
+  <form class="form-inline">Tìm Kiếm:
+    <input type="email" class="form-control" size="50" placeholder="Tìm Kiếm Danh Mục Hàng">
+    <button type="button" class="btn btn-danger">Tìm Kiếm</button>
+  </form>
+</footer>
+</body>
+<!-- InstanceEnd --></html>
+</footer>
+
+<script>
+    function getBasePath() {
+        var path = window.location.pathname.toLowerCase();
+
+        if (path.indexOf("/templates/") !== -1) {
+            return "../";
+        }
+
+        return "";
+    }
+
+    function isLoggedIn() {
+        return localStorage.getItem("isLogin") === "true";
+    }
+
+    function requireLogin() {
+        alert("Bạn cần đăng nhập trước khi mua hàng!");
+        window.location.href = getBasePath() + "Login.sign/login.html";
+        return false;
+    }
+
+    function getCart() {
+        return JSON.parse(localStorage.getItem("cart")) || [];
+    }
+
+    function saveCart(cart) {
+        localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    function updateCartCount() {
+        var cart = getCart();
+        var totalQty = 0;
+
+        for (var i = 0; i < cart.length; i++) {
+            totalQty += Number(cart[i].qty) || 1;
+        }
+
+        var cartCount = document.getElementById("cart-count");
+
+        if (cartCount) {
+            cartCount.innerHTML = totalQty;
+        }
+    }
+
+    function changeQty(button, number) {
+        var productCard = button.closest(".product-card");
+        var input = productCard.querySelector(".qty-input");
+
+        var qty = Number(input.value) || 1;
+        qty = qty + number;
+
+        if (qty < 1) {
+            qty = 1;
+        }
+
+        input.value = qty;
+    }
+
+    function getProductFromButton(button) {
+        var productCard = button.closest(".product-card");
+
+        if (!productCard) {
+            alert("Không tìm thấy sản phẩm!");
+            return null;
+        }
+
+        var qtyInput = productCard.querySelector(".qty-input");
+
+        return {
+            id: productCard.getAttribute("data-id"),
+            name: productCard.getAttribute("data-name"),
+            price: Number(productCard.getAttribute("data-price")),
+            img: productCard.getAttribute("data-img"),
+            qty: Number(qtyInput.value) || 1,
+            checked: true
+        };
+    }
+
+    function addToCart(button) {
+        if (!isLoggedIn()) {
+            return requireLogin();
+        }
+
+        var product = getProductFromButton(button);
+
+        if (!product) {
+            return false;
+        }
+
+        var cart = getCart();
+        var found = false;
+
+        for (var i = 0; i < cart.length; i++) {
+            if (cart[i].id === product.id) {
+                cart[i].qty = Number(cart[i].qty) + product.qty;
+                cart[i].checked = true;
+                found = true;
+                break;
+            }
+        }
+
+        if (found === false) {
+            cart.push(product);
+        }
+
+        saveCart(cart);
+        updateCartCount();
+
+        alert("Đã thêm vào giỏ hàng!");
+        return true;
+    }
+
+    function buyNow(button) {
+        if (!isLoggedIn()) {
+            return requireLogin();
+        }
+
+        var product = getProductFromButton(button);
+
+        if (!product) {
+            return false;
+        }
+
+        var cart = getCart();
+        var found = false;
+
+        /*
+            Bỏ chọn sản phẩm cũ.
+            Chỉ chọn sản phẩm vừa bấm MUA NGAY để qua trang đặt hàng.
+        */
+        for (var i = 0; i < cart.length; i++) {
+            cart[i].checked = false;
+
+            if (cart[i].id === product.id) {
+                cart[i].qty = product.qty;
+                cart[i].checked = true;
+                found = true;
+            }
+        }
+
+        if (found === false) {
+            cart.push(product);
+        }
+
+        saveCart(cart);
+        updateCartCount();
+
+        window.location.href = getBasePath() + "dathang.html";
+    }
+
+    function setupAccountMenu() {
+        var accountName = document.getElementById("account-name");
+        var accountMenu = document.getElementById("account-menu");
+
+        if (!accountName || !accountMenu) {
+            var links = document.getElementsByTagName("a");
+
+            for (var i = 0; i < links.length; i++) {
+                var text = links[i].textContent || links[i].innerText;
+
+                if (
+                    text.indexOf("Tài Khoản") !== -1 ||
+                    text.indexOf("Tài khoản") !== -1 ||
+                    text.indexOf("Tai Khoan") !== -1
+                ) {
+                    accountName = links[i];
+                    accountName.setAttribute("id", "account-name");
+
+                    var parentLi = accountName.parentElement;
+                    accountMenu = parentLi.querySelector("ul");
+
+                    if (accountMenu) {
+                        accountMenu.setAttribute("id", "account-menu");
+                        accountMenu.className = accountMenu.className + " account-menu";
+                    }
+
+                    break;
+                }
+            }
+        }
+
+        if (!accountName || !accountMenu) {
+            var navRight = document.querySelector(".navbar-right");
+
+            if (navRight) {
+                var base = getBasePath();
+
+                var li = document.createElement("li");
+                li.className = "dropdown account-box";
+
+                li.innerHTML =
+                    '<a href="#" id="account-name" class="dropdown-toggle" data-toggle="dropdown">' +
+                    '<span class="glyphicon glyphicon-user"></span> Tài Khoản <span class="caret"></span>' +
+                    '</a>' +
+                    '<ul class="dropdown-menu account-menu" id="account-menu">' +
+                    '<li><a href="' + base + 'Login.sign/login.html">Đăng nhập</a></li>' +
+                    '<li><a href="' + base + 'Login.sign/register.html">Đăng ký</a></li>' +
+                    '</ul>';
+
+                navRight.appendChild(li);
+            }
+        }
+    }
+
+    function updateAccountMenu() {
+        setupAccountMenu();
+
+        var isLogin = localStorage.getItem("isLogin");
+        var loginUser = localStorage.getItem("loginUser");
+        var loginEmail = localStorage.getItem("loginEmail");
+
+        var accountName = document.getElementById("account-name");
+        var accountMenu = document.getElementById("account-menu");
+
+        if (!accountName || !accountMenu) {
+            return;
+        }
+
+        var base = getBasePath();
+
+        if (isLogin === "true") {
+            if (!loginUser || loginUser === "undefined") {
+                loginUser = loginEmail || "Tài khoản";
+            }
+
+            accountName.innerHTML =
+                '<span class="glyphicon glyphicon-user"></span> ' +
+                loginUser +
+                ' <span class="caret"></span>';
+
+            accountMenu.innerHTML =
+                '<li><a href="#" onclick="showMyInfo()">Thông tin tài khoản</a></li>' +
+                '<li><a href="#" onclick="showOrders()">Đơn mua</a></li>' +
+                '<li><a href="#" onclick="logout()">Đăng xuất</a></li>';
+        } else {
+            accountName.innerHTML =
+                '<span class="glyphicon glyphicon-user"></span> Tài Khoản <span class="caret"></span>';
+
+            accountMenu.innerHTML =
+                '<li><a href="' + base + 'Login.sign/login.html">Đăng nhập</a></li>' +
+                '<li><a href="' + base + 'Login.sign/register.html">Đăng ký</a></li>';
+        }
+    }
+
+    function showMyInfo() {
+        var loginUser = localStorage.getItem("loginUser") || "Chưa có tên";
+        var loginEmail = localStorage.getItem("loginEmail") || "Chưa có email";
+
+        alert(
+            "THÔNG TIN TÀI KHOẢN\n\n" +
+            "Tên tài khoản: " + loginUser + "\n" +
+            "Email: " + loginEmail
+        );
+    }
+
+    function showOrders() {
+        var orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+        if (orders.length === 0) {
+            alert("Đơn mua của bạn hiện chưa có đơn hàng nào.");
+            return;
+        }
+
+        var text = "ĐƠN MUA CỦA BẠN\n\n";
+
+        for (var i = 0; i < orders.length; i++) {
+            text += "Mã đơn: " + orders[i].id + "\n";
+            text += "Tổng tiền: " + Number(orders[i].finalTotal).toLocaleString("vi-VN") + "đ\n";
+            text += "Trạng thái: " + orders[i].status + "\n";
+            text += "Ngày đặt: " + orders[i].createdAt + "\n\n";
+        }
+
+        alert(text);
+    }
+
+    function logout() {
+        localStorage.removeItem("isLogin");
+        localStorage.removeItem("loginUser");
+        localStorage.removeItem("loginEmail");
+        localStorage.removeItem("cart");
+
+        alert("Bạn đã đăng xuất!");
+        window.location.href = getBasePath() + "Home.html";
+    }
+
+    updateCartCount();
+    updateAccountMenu();
+</script>
+
+</body>
+<!-- InstanceEnd --></html>
+

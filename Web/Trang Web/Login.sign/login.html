@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Đăng nhập - BABY STORE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap 3 -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+  <style>
+    body {
+      background: #f5f5f5;
+      font-family: Arial, sans-serif;
+    }
+
+    .jumbotron {
+      margin-bottom: 0;
+      background: #eeeeee;
+      padding: 45px 0;
+    }
+
+    .jumbotron h1 {
+      font-size: 52px;
+      color: #333;
+      letter-spacing: 2px;
+    }
+
+    .navbar {
+      border-radius: 0;
+      margin-bottom: 70px;
+    }
+
+    .form-box {
+      max-width: 430px;
+      margin: 0 auto 80px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    }
+
+    .form-title {
+      text-align: center;
+      color: #5cb85c;
+      margin-bottom: 25px;
+      font-weight: bold;
+    }
+
+    .form-control {
+      height: 42px;
+      border-radius: 4px;
+    }
+
+    .btn-login {
+      background: #5cb85c;
+      color: white;
+      height: 42px;
+      font-weight: bold;
+    }
+
+    .btn-login:hover {
+      background: #449d44;
+      color: white;
+    }
+
+    .bottom-link {
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    footer {
+      background: #f2f2f2;
+      padding: 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="jumbotron">
+    <div class="container text-center">
+      <h1>BABY STORE</h1>
+      <p>Quần áo, phụ kiện cho trẻ em.</p>
+    </div>
+  </div>
+
+  <nav class="navbar navbar-inverse">
+    <div class="container-fluid">
+
+      <div class="navbar-header">
+        <a class="navbar-brand" href="../index.html">Logo</a>
+      </div>
+
+      <ul class="nav navbar-nav">
+        <li><a href="../index.html">Trang chủ</a></li>
+        <li><a href="../product.html">Sản Phẩm</a></li>
+        <li><a href="../Sale.html">Giảm giá</a></li>
+        <li><a href="#">Danh Mục</a></li>
+        <li><a href="#">Liên Hệ</a></li>
+      </ul>
+
+      <ul class="nav navbar-nav navbar-right">
+        <li class="active">
+          <a href="login.html">
+            <span class="glyphicon glyphicon-log-in"></span> Đăng nhập
+          </a>
+        </li>
+      </ul>
+
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="form-box">
+
+      <h3 class="form-title">Đăng nhập tài khoản</h3>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" class="form-control" placeholder="Nhập email">
+      </div>
+
+      <div class="form-group">
+        <label>Mật khẩu</label>
+        <input type="password" id="loginPassword" class="form-control" placeholder="Nhập mật khẩu">
+      </div>
+
+      <button class="btn btn-login btn-block" onclick="loginUser()">Đăng nhập</button>
+
+      <div class="bottom-link">
+        Chưa có tài khoản?
+        <a href="register.html">Đăng ký ngay</a>
+      </div>
+
+      <div class="bottom-link">
+        <a href="../index.html">Quay về trang chủ</a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    BABY STORE Copyright
+  </footer>
+
+  <script>
+    function saveLogin(displayName, email) {
+      localStorage.setItem("isLogin", "true");
+      localStorage.setItem("loginUser", displayName || email);
+      localStorage.setItem("loginEmail", email);
+
+      alert("Đăng nhập thành công!");
+      window.location.href = "../Home.html";
+    }
+
+    function loginUser() {
+      var email = document.getElementById("loginEmail").value.trim();
+      var password = document.getElementById("loginPassword").value.trim();
+
+      if (email === "" || password === "") {
+        alert("Vui lòng nhập đầy đủ email và mật khẩu!");
+        return;
+      }
+
+      var emailLower = email.toLowerCase();
+
+      /*
+        Trường hợp 1:
+        register.html lưu nhiều tài khoản dạng:
+        localStorage.setItem("users", JSON.stringify(users));
+      */
+      var users = JSON.parse(localStorage.getItem("users")) || [];
+
+      for (var i = 0; i < users.length; i++) {
+        var userEmail = "";
+
+        if (users[i].email) {
+          userEmail = users[i].email.toLowerCase();
+        }
+
+        if (userEmail === emailLower && users[i].password === password) {
+          var displayName =
+            users[i].name ||
+            users[i].username ||
+            users[i].fullname ||
+            users[i].fullName ||
+            email;
+
+          saveLogin(displayName, email);
+          return;
+        }
+      }
+
+      /*
+        Trường hợp 2:
+        register.html lưu 1 tài khoản đơn.
+      */
+      var savedEmail =
+        localStorage.getItem("email") ||
+        localStorage.getItem("userEmail") ||
+        localStorage.getItem("registeredEmail");
+
+      var savedPassword =
+        localStorage.getItem("password") ||
+        localStorage.getItem("userPassword") ||
+        localStorage.getItem("registeredPassword");
+
+      var savedName =
+        localStorage.getItem("username") ||
+        localStorage.getItem("userName") ||
+        localStorage.getItem("name") ||
+        localStorage.getItem("fullname") ||
+        localStorage.getItem("fullName");
+
+      if (savedEmail) {
+        savedEmail = savedEmail.toLowerCase();
+      }
+
+      if (emailLower === savedEmail && password === savedPassword) {
+        saveLogin(savedName || email, email);
+        return;
+      }
+
+      alert("Sai email hoặc mật khẩu!");
+    }
+
+    document.getElementById("loginPassword").addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        loginUser();
+      }
+    });
+  </script>
+
+</body>
+</html>
